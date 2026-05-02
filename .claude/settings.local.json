@@ -1,0 +1,36 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(rustc --version)",
+      "Bash(cargo --version)",
+      "WebFetch(domain:github.com)",
+      "Read(//tmp/dkls23/**)",
+      "Bash(git clone *)",
+      "WebFetch(domain:docs.rs)",
+      "WebSearch",
+      "WebFetch(domain:crates.io)",
+      "WebFetch(domain:docs.iroh.computer)",
+      "WebFetch(domain:deepwiki.com)",
+      "Bash(cargo search *)",
+      "Bash(cargo new *)",
+      "Bash(cargo add *)",
+      "Bash(cargo info *)",
+      "Bash(cargo check *)",
+      "Bash(cargo build *)",
+      "Bash(/home/nb/src/tss-games-2/cc/target/debug/dkls23ctl verify *)",
+      "Bash(/home/nb/src/tss-games-2/cc/target/debug/dkls23ctl reshare *)",
+      "Bash(wait)",
+      "Bash(echo \"exits: $?\")",
+      "Bash(rm -rf .secrets)",
+      "Bash(/home/nb/src/tss-games-2/cc/target/debug/dkls23ctl keygen *)",
+      "Bash(python3 -c 'import sys,json;d=json.load\\(sys.stdin\\);print\\(\"pk=\",d[\"pubkey_hex\"]\\);print\\(\"t=\",d[\"threshold\"],\"n=\",d[\"parties\"]\\)')",
+      "Bash(pkill -f 'reshare --key-id sk1')",
+      "Bash(python3 -c 'import json,sys;print\\(json.load\\(sys.stdin\\)[\"pubkey_hex\"]\\)')",
+      "Bash(cargo test *)",
+      "Bash(chmod +x /home/nb/src/tss-games-2/cc/scripts/*.sh)",
+      "Bash(bash scripts/run_all.sh)",
+      "Bash(DKLS23CTL_BIN=$\\(readlink -f ./target/debug/dkls23ctl\\) bash scripts/test_reshare.sh)",
+      "Bash(echo \"exit=$?\")"
+    ]
+  }
+}

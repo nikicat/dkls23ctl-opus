@@ -1,0 +1,64 @@
+[package]
+name = "dkls23ctl"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+name = "dkls23ctl"
+path = "src/lib.rs"
+
+[[bin]]
+name = "dkls23ctl"
+path = "src/main.rs"
+
+[profile.dev]
+opt-level = 0
+debug = true
+
+[profile.release]
+opt-level = 3
+debug = false
+
+[dependencies]
+# Threshold ECDSA core. Enable test-support to get sl-mpc-mate's SimpleMessageRelay.
+sl-dkls23 = { version = "=1.0.0-beta", features = ["multi-thread", "test-support"] }
+sl-mpc-mate = { version = "=1.0.0-beta", features = ["simple-relay"] }
+sl-oblivious = "=1.0.0-beta"
+
+# P2P networking with mDNS discovery.
+iroh = { version = "0.98", features = ["address-lookup-mdns"] }
+
+# Crypto.
+k256 = { version = "0.13", features = ["ecdsa", "arithmetic"] }
+sha2 = "0.10"
+hex = "0.4"
+blake3 = "1"
+rand = "0.8"
+rand_chacha = "0.3"
+rand_core = "0.6"
+
+# Async runtime.
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "sync", "time", "io-util", "net", "signal"] }
+tokio-util = { version = "0.7", features = ["codec"] }
+futures-util = "0.3"
+n0-future = "0.3"
+
+# Serde / format.
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+base64 = "0.22"
+
+# CLI.
+clap = { version = "4", features = ["derive"] }
+
+# Misc.
+anyhow = "1"
+thiserror = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+derivation-path = "0.2"
+zeroize = "1"
+
+[dev-dependencies]
+tempfile = "3"
